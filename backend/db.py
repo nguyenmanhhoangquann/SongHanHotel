@@ -1,3 +1,4 @@
+import ssl
 import pymysql
 from pymysql.cursors import DictCursor
 from flask import current_app, g
@@ -5,7 +6,7 @@ from flask import current_app, g
 
 def create_connection(database: str | None = None):
     db_name = current_app.config["DB_NAME"] if database is None else database
-    return pymysql.connect(
+    kwargs = dict(
         host=current_app.config["DB_HOST"],
         port=current_app.config["DB_PORT"],
         user=current_app.config["DB_USER"],
@@ -15,6 +16,12 @@ def create_connection(database: str | None = None):
         cursorclass=DictCursor,
         autocommit=False,
     )
+    if current_app.config.get("DB_SSL"):
+        ctx = ssl.create_default_context()
+        ctx.check_hostname = False
+        ctx.verify_mode = ssl.CERT_NONE
+        kwargs["ssl"] = ctx
+    return pymysql.connect(**kwargs)
 
 
 def get_db():

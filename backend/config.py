@@ -16,6 +16,7 @@ class Config:
     DB_USER = os.environ.get("DB_USER", "root")
     DB_PASSWORD = os.environ.get("DB_PASSWORD", "")
     DB_NAME = os.environ.get("DB_NAME", "songhan_hotel")
+    DB_SSL = os.environ.get("DB_SSL", "false").strip().lower() in ("1", "true", "yes", "required")
     CORS_ORIGINS = [
         origin.strip()
         for origin in os.environ.get("CORS_ORIGINS", "http://localhost:3000").split(",")
