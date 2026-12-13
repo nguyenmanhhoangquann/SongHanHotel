@@ -202,7 +202,7 @@ export function AllRoomsCatalog() {
         const data = (await res.json()) as Room[]
         if (active) setRooms(data.map(mapApiRoomToShowcaseRoom))
       } catch {
-        if (active) setLoadError('Không kết nối được tới máy chủ backend Flask (cổng 5000).')
+        if (active) setLoadError('Không kết nối được tới máy chủ hệ thống. Nếu server đang khởi động lại, vui lòng đợi vài giây rồi bấm Thử lại.')
       } finally {
         if (active) setIsLoading(false)
       }
@@ -355,8 +355,15 @@ export function AllRoomsCatalog() {
           Đang tải danh sách phòng…
         </div>
       ) : loadError ? (
-        <div className="mt-12 rounded-[10px] border border-red-200 bg-red-50 p-8 text-center text-sm text-red-700">
-          {loadError}
+        <div className="mt-12 flex flex-col items-center gap-3 rounded-[10px] border border-red-200 bg-red-50 p-8 text-center text-sm text-red-700">
+          <p>{loadError}</p>
+          <button
+            type="button"
+            onClick={() => setRefreshTick((n) => n + 1)}
+            className="cursor-pointer rounded-full bg-[#EB5F28] px-5 py-2 text-xs font-semibold tracking-wide text-white uppercase hover:bg-[#d6501c]"
+          >
+            Thử lại
+          </button>
         </div>
       ) : filteredRooms.length === 0 ? (
         <div className="mt-12 rounded-[10px] border border-[#D5E0F2] bg-white p-10 text-center text-base text-[#475A7B]">

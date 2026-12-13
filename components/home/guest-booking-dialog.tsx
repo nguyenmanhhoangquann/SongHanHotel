@@ -113,7 +113,7 @@ export function GuestBookingDialog({
       setTransferReportedAt(payload.booking?.depositReportedAt || 'vừa xong')
       onBooked?.()
     } catch {
-      setReportError('Không kết nối được tới máy chủ backend Flask.')
+      setReportError('Không kết nối được tới máy chủ hệ thống. Vui lòng thử lại sau vài giây.')
     } finally {
       setIsReportingTransfer(false)
     }
